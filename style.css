@@ -1,17 +1,18 @@
-/* ================================================================
-   BEATRICE MIHIRO AQUILANI – PORTFOLIO STYLES
-   ----------------------------------------------------------------
-    1. Design tokens            6. Archive page
-    2. Base & typography        7. Animation helpers (reveal, curtain)
-    3. Background & cursor      8. Project pages
-    4. Header & navigation      9. Widgets (viewers, slides, tarot, books)
-    5. Home page               10. Responsive & reduced motion
-   ================================================================ */
+/* CONTENTS
+    1. Design tokens
+    2. Base & typography
+    3. Background & cursor
+    4. Header & navigation
+    5. Home page
+    6. Archive page
+    7. Animation helpers (reveal, curtain)
+    8. Project pages
+    9. Widgets (viewers, slides, tarot, books)
+    10. Responsive & reduced motion
+*/
 
 
-/* ---------------------------------------------------------------
-   1. DESIGN TOKENS – change the palette here
-   --------------------------------------------------------------- */
+/* 1. DESIGN TOKENS – change the palette here */
 :root {
   --maroon:   #4e1815;  /* page background */
   --rose:     #cf9997;  /* body text, outlines */
@@ -23,9 +24,7 @@
 }
 
 
-/* ---------------------------------------------------------------
-   2. BASE & TYPOGRAPHY
-   --------------------------------------------------------------- */
+/* 2. BASE & TYPOGRAPHY */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
@@ -76,9 +75,7 @@ h1, h2, h3 {
 .note    { text-align: center; margin: 1rem 0; }   /* shown if images are missing */
 
 
-/* ---------------------------------------------------------------
-   3. BACKGROUND (jelly blobs) & CUSTOM CURSOR
-   --------------------------------------------------------------- */
+/* 3. BACKGROUND (jelly blobs) & CUSTOM CURSOR */
 #jelly {                         /* blobs are merged by the SVG "goo" filter */
   position: fixed; inset: 0; z-index: 0;
   filter: url(#goo);
@@ -108,9 +105,7 @@ main, header, footer { position: relative; z-index: 1; }   /* above the blobs */
 .dot.big { width: 60px; height: 60px; margin: -30px; }   /* over links/buttons */
 
 
-/* ---------------------------------------------------------------
-   4. HEADER & NAVIGATION
-   --------------------------------------------------------------- */
+/* 4. HEADER & NAVIGATION */
 header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center;
@@ -138,9 +133,7 @@ footer {
 }
 
 
-/* ---------------------------------------------------------------
-   5. HOME PAGE
-   --------------------------------------------------------------- */
+/* 5. HOME PAGE */
 section { padding: 8rem 0; }
 
 /* hero */
@@ -217,9 +210,7 @@ section { padding: 8rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
 
 
-/* ---------------------------------------------------------------
-   6. ARCHIVE PAGE
-   --------------------------------------------------------------- */
+/* 6. ARCHIVE PAGE */
 .list .row {
   display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem;
   padding: 3.5rem 0;
@@ -240,9 +231,7 @@ section { padding: 8rem 0; }
 }
 
 
-/* ---------------------------------------------------------------
-   7. ANIMATION HELPERS
-   --------------------------------------------------------------- */
+/* 7. ANIMATION HELPERS */
 /* elements fade/slide in when scrolled into view (class "in" added by script.js) */
 .reveal { opacity: 0; transform: translateY(50px); transition: opacity 1s, transform 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
@@ -261,9 +250,7 @@ section { padding: 8rem 0; }
 @keyframes out { to { transform: translateY(-100%); } }
 
 
-/* ---------------------------------------------------------------
-   8. PROJECT PAGES
-   --------------------------------------------------------------- */
+/* 8. PROJECT PAGES */
 .ph { padding-top: 9rem; }                                    /* page header block */
 .ph h1 { font-size: clamp(2.8rem, 8vw, 7rem); margin: .5rem 0 3rem; }
 .sub { margin: -2rem 0 1rem; font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); }
@@ -307,9 +294,7 @@ section { padding: 8rem 0; }
 .next:hover h2 { color: var(--rose); letter-spacing: .03em; }
 
 
-/* ---------------------------------------------------------------
-   9. WIDGETS
-   --------------------------------------------------------------- */
+/* 9. WIDGETS */
 .cap { display: block; margin-top: .7rem; text-align: center; }
 
 /* 9a. Scroll viewers: browser frame, phone frame, long document */
@@ -375,9 +360,7 @@ section { padding: 8rem 0; }
 .leaf .blank { position: absolute; inset: 0; background: var(--deep); backface-visibility: hidden; }   /* empty side of a leaf */
 
 
-/* ---------------------------------------------------------------
-   10. RESPONSIVE & REDUCED MOTION
-   --------------------------------------------------------------- */
+/* 10. RESPONSIVE & REDUCED MOTION */
 @media (max-width: 800px) {
   body, a, .bctl button, .leaf img, .deck { cursor: auto; }   /* no custom cursor on touch */
   .dot { display: none; }

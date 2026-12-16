@@ -1,15 +1,15 @@
-/* ================================================================
-   BEATRICE MIHIRO AQUILANI – PORTFOLIO SCRIPT
-   ----------------------------------------------------------------
-   1. Utilities                 5. Jelly background & cursor
-   2. Page transition           6. Tarot cards
-   3. Heading split & reveal    7. Stepper (shared by slides & books)
-   4. Parallax & magnetic       8. Slide deck, flip books
-   ================================================================ */
+/* CONTENTS
+   1. Utilities
+   2. Page transition
+   3. Heading split & reveal
+   4. Parallax & magnetic
+   5. Jelly background & cursor
+   6. Tarot cards
+   7. Stepper (shared by slides & books)
+   8. Slide deck, flip books
+*/
 
-/* ---------------------------------------------------------------
-   1. UTILITIES
-   --------------------------------------------------------------- */
+/* 1. UTILITIES */
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -35,9 +35,7 @@ const showMissing = root => {
 };
 
 
-/* ---------------------------------------------------------------
-   2. PAGE TRANSITION (curtain wipes in on click, out on arrival)
-   --------------------------------------------------------------- */
+/* 2. PAGE TRANSITION (curtain wipes in on click, out on arrival) */
 const curtain = $('.curtain');
 curtain.classList.add('enter');
 
@@ -58,9 +56,7 @@ document.addEventListener('click', e => {
 });
 
 
-/* ---------------------------------------------------------------
-   3. HEADING SPLIT & SCROLL REVEAL
-   --------------------------------------------------------------- */
+/* 3. HEADING SPLIT & SCROLL REVEAL */
 /* wrap each word of [data-split] headings so the words can slide up one by one */
 $$('[data-split]').forEach(el => {
   el.innerHTML = el.textContent.trim().split(/\s+/)
@@ -79,9 +75,7 @@ $$('.reveal').forEach((el, i) => {
 });
 
 
-/* ---------------------------------------------------------------
-   4. IMAGE PARALLAX & MAGNETIC BUTTONS
-   --------------------------------------------------------------- */
+/* 4. IMAGE PARALLAX & MAGNETIC BUTTONS */
 const parallaxImgs = $$('.card .im img, .about .im img');
 if (!reduceMotion && parallaxImgs.length) {
   addEventListener('scroll', () => parallaxImgs.forEach(img => {
@@ -102,9 +96,7 @@ if (finePointer && !reduceMotion) {
 }
 
 
-/* ---------------------------------------------------------------
-   5. JELLY BACKGROUND & CUSTOM CURSOR
-   --------------------------------------------------------------- */
+/* 5. JELLY BACKGROUND & CUSTOM CURSOR */
 const jelly = $('#jelly');
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, moved: false };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; });
@@ -152,9 +144,7 @@ if (finePointer) {                                  // grow the dot over clickab
 })();
 
 
-/* ---------------------------------------------------------------
-   6. TAROT CARDS (hover flips with CSS; tap flips on touch screens)
-   --------------------------------------------------------------- */
+/* 6. TAROT CARDS (hover flips with CSS; tap flips on touch screens) */
 const tarot = $('.tarot');
 if (tarot) {
   $$('.tc', tarot).forEach(card => card.addEventListener('click', () => card.classList.toggle('on')));
@@ -162,14 +152,13 @@ if (tarot) {
 }
 
 
-/* ---------------------------------------------------------------
-   7. STEPPER – shared controls for the slide deck and the flip books
+/* 7. STEPPER – shared controls for the slide deck and the flip books
       root  : element holding [data-stage], [data-prev], [data-next], [data-label]
       max   : highest state index
       apply : (state, instant) => update the visuals
       label : state => text for the counter
       isBack: (event, stageRect) => true if the click means "go back"
-   --------------------------------------------------------------- */
+ */
 const halfBack = (e, rect) => e.clientX < rect.left + rect.width / 2;
 
 function stepper(root, { max, apply, label, isBack = halfBack }) {
@@ -221,10 +210,9 @@ function layerLeaves(leaves, state, instant) {
 }
 
 
-/* ---------------------------------------------------------------
-   8a. SLIDE DECK – the next slide slides in from the right
+/* 8a. SLIDE DECK – the next slide slides in from the right
        <div class="dw" data-src="images/x_{n}.png" data-total="15">
-   --------------------------------------------------------------- */
+*/
 $$('.dw').forEach(root => {
   const urls = pageUrls(root);
   const deck = $('.deck', root);
@@ -243,8 +231,7 @@ $$('.dw').forEach(root => {
 });
 
 
-/* ---------------------------------------------------------------
-   8b. FLIP BOOKS – archive catalog and Canepardo booklet
+/* 8b. FLIP BOOKS – archive catalog and Canepardo booklet
        Both use the same markup and animation: a one-page-wide .book made of
        .leaf elements (front + back). The book slides sideways as it opens.
 
@@ -255,7 +242,7 @@ $$('.dw').forEach(root => {
           Pages 1 and 14 sit on two extra leaves (an already-turned one for page 1,
           one that never turns for the last page) so every page is drawn exactly the
           same way and lines up perfectly.
-   --------------------------------------------------------------- */
+*/
 $$('.bw').forEach(root => {
   const book  = $('.book', root);
   const pages = root.dataset.src ? pageUrls(root) : null;
