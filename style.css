@@ -1,0 +1,400 @@
+/* ================================================================
+   BEATRICE MIHIRO AQUILANI – PORTFOLIO STYLES
+   ----------------------------------------------------------------
+    1. Design tokens            6. Archive page
+    2. Base & typography        7. Animation helpers (reveal, curtain)
+    3. Background & cursor      8. Project pages
+    4. Header & navigation      9. Widgets (viewers, slides, tarot, books)
+    5. Home page               10. Responsive & reduced motion
+   ================================================================ */
+
+
+/* ---------------------------------------------------------------
+   1. DESIGN TOKENS – change the palette here
+   --------------------------------------------------------------- */
+:root {
+  --maroon:   #4e1815;  /* page background */
+  --rose:     #cf9997;  /* body text, outlines */
+  --olive:    #878f5d;  /* accents, jelly blobs, page curtain */
+  --olive-lt: #bdc882;  /* lighter olive, readable on maroon (small labels) */
+  --cream:    #f3e1df;  /* headings */
+  --deep:     #3a110f;  /* darker maroon for panels */
+  --ease:     cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* ---------------------------------------------------------------
+   2. BASE & TYPOGRAPHY
+   --------------------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--maroon);
+  color: var(--rose);
+  font: 400 1.05rem/1.7 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;                 /* custom cursor is used on desktop */
+}
+
+a { color: inherit; text-decoration: none; cursor: none; }
+img, video { display: block; width: 100%; }
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.05;
+}
+
+/* small uppercase label used across the site */
+.eyebrow, .k, .cap {
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--olive-lt);
+}
+.eyebrow { font-size: .8rem; letter-spacing: .25em; margin-bottom: 1.5rem; }
+
+.wrap { width: min(1200px, 90vw); margin: auto; }
+
+/* pill button */
+.btn {
+  display: inline-block;
+  padding: .9rem 2rem;
+  border: 1px solid var(--rose);
+  border-radius: 99px;
+  font-size: .85rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: .4s;
+}
+.btn:hover { background: var(--rose); color: var(--maroon); }
+
+/* "Open the PDF" button row under slide decks, documents and books */
+.actions { text-align: center; margin-top: 1.5rem; }
+.note    { text-align: center; margin: 1rem 0; }   /* shown if images are missing */
+
+
+/* ---------------------------------------------------------------
+   3. BACKGROUND (jelly blobs) & CUSTOM CURSOR
+   --------------------------------------------------------------- */
+#jelly {                         /* blobs are merged by the SVG "goo" filter */
+  position: fixed; inset: 0; z-index: 0;
+  filter: url(#goo);
+  pointer-events: none;
+}
+.blob {
+  position: absolute; left: 0; top: 0;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  opacity: .5;
+  will-change: transform;
+}
+.blob:nth-child(odd)  { background: var(--olive); }
+.blob:nth-child(even) { background: var(--rose); opacity: .35; }
+
+main, header, footer { position: relative; z-index: 1; }   /* above the blobs */
+
+.dot {                           /* custom cursor dot */
+  position: fixed; left: 0; top: 0; z-index: 200;
+  width: 14px; height: 14px; margin: -7px;
+  border-radius: 50%;
+  background: var(--cream);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transition: width .3s, height .3s, margin .3s;
+}
+.dot.big { width: 60px; height: 60px; margin: -30px; }   /* over links/buttons */
+
+
+/* ---------------------------------------------------------------
+   4. HEADER & NAVIGATION
+   --------------------------------------------------------------- */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 5vw;
+}
+.logo { font-family: 'Fraunces', serif; font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--cream); }
+
+nav { display: flex; gap: 2rem; }
+nav a {
+  position: relative;
+  font-size: .8rem; letter-spacing: .15em; text-transform: uppercase;
+}
+nav a::after {                   /* animated underline */
+  content: ""; position: absolute; left: 0; bottom: -4px;
+  width: 100%; height: 1px; background: var(--olive);
+  transform: scaleX(0); transform-origin: left; transition: .4s;
+}
+nav a:hover::after, nav a.on::after { transform: scaleX(1); }
+
+footer {
+  display: flex; justify-content: space-between;
+  padding: 2rem 5vw;
+  font-size: .8rem;
+  border-top: 1px solid #cf99972e;
+}
+
+
+/* ---------------------------------------------------------------
+   5. HOME PAGE
+   --------------------------------------------------------------- */
+section { padding: 8rem 0; }
+
+/* hero */
+.hero {
+  min-height: 100vh; padding-top: 6rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero h1 { font-size: clamp(3rem, 9vw, 8rem); letter-spacing: -.02em; }
+.hero p  { max-width: 560px; margin: 2rem 0; }
+
+/* heading words slide up one by one (words are wrapped by script.js) */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; }
+.w span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: up 1s var(--ease) forwards;
+  animation-delay: calc(var(--i) * .08s + .7s);
+}
+@keyframes up { to { transform: none; } }
+
+/* scrolling text band */
+.marquee {
+  overflow: hidden; white-space: nowrap;
+  padding: 1rem 0;
+  border-block: 1px solid #cf99973d;
+  background: #3a110f99;
+}
+.marquee div {
+  display: inline-block;
+  font-family: 'Fraunces', serif; font-size: 1.6rem;
+  animation: slide 28s linear infinite;
+}
+.marquee span { margin: 0 1.5rem; color: var(--olive-lt); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* section heading row */
+.sh { display: flex; justify-content: space-between; align-items: end; margin-bottom: 4rem; }
+.sh h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+
+/* selected work cards (every 2nd card is pushed down for rhythm) */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem 2.5rem; }
+.card:nth-child(even) { margin-top: 5rem; }
+.card .im { overflow: hidden; aspect-ratio: 4/3; border-radius: 18px; background: var(--deep); }
+.card img { height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.card:hover img { transform: scale(1.07); }
+.card .meta {
+  display: flex; justify-content: space-between;
+  margin: 1rem 0 .3rem;
+  font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--olive-lt);
+}
+.card h3 { font-size: 1.9rem; transition: .3s; }
+.card:hover h3 { color: var(--rose); transform: translateX(8px); }
+.card p { max-width: 480px; font-size: .95rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.tags i { font-style: normal; font-size: .72rem; padding: .15rem .8rem; border: 1px solid #cf99974d; border-radius: 99px; }
+
+/* about */
+.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: center; }
+.about .im { overflow: hidden; aspect-ratio: 3/4; border-radius: 200px 200px 18px 18px; background: var(--deep); }
+.about img { height: 100%; object-fit: cover; }
+.about h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 1.5rem; }
+.about p { margin-bottom: 1rem; }
+
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.skills h4 { margin-bottom: .4rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--olive-lt); }
+.skills li { list-style: none; font-size: .9rem; }
+
+/* contact */
+.contact { text-align: center; }
+.contact h2 { font-size: clamp(2.5rem, 8vw, 7rem); margin-bottom: 2rem; }
+.contact h2 a { border-bottom: 2px solid var(--olive); }
+.links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
+
+
+/* ---------------------------------------------------------------
+   6. ARCHIVE PAGE
+   --------------------------------------------------------------- */
+.list .row {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem;
+  padding: 3.5rem 0;
+  border-top: 1px solid #cf99973d;
+}
+.row.stack { grid-template-columns: 1fr; }        /* text on top, viewer below */
+.row h3 { font-size: 2.2rem; margin: .3rem 0 1rem; }
+.row p  { margin-bottom: .8rem; font-size: .95rem; }
+.row a.l { border-bottom: 1px solid var(--olive); }
+.row .gal { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.row .gal img { height: 100%; object-fit: cover; border-radius: 12px; }
+.row .vid { align-self: center; }                       /* video sits level with the middle of the text */
+.row video { height: auto; aspect-ratio: 16/9; object-fit: contain; border-radius: 12px; background: var(--deep); }   /* keeps the 16:9 shape */
+
+.big-note {                      /* "You're looking at it." */
+  align-self: center; justify-self: center;
+  font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--cream);
+}
+
+
+/* ---------------------------------------------------------------
+   7. ANIMATION HELPERS
+   --------------------------------------------------------------- */
+/* elements fade/slide in when scrolled into view (class "in" added by script.js) */
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 1s, transform 1s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* page-change curtain: .cover wipes up on leaving, .enter wipes away on arrival */
+.curtain {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--olive); color: var(--maroon);
+  font-family: 'Fraunces', serif; font-size: 2rem;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.curtain.cover { transform: none; transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+.curtain.enter { transform: none; animation: out .8s cubic-bezier(.7, 0, .2, 1) .1s forwards; }
+@keyframes out { to { transform: translateY(-100%); } }
+
+
+/* ---------------------------------------------------------------
+   8. PROJECT PAGES
+   --------------------------------------------------------------- */
+.ph { padding-top: 9rem; }                                    /* page header block */
+.ph h1 { font-size: clamp(2.8rem, 8vw, 7rem); margin: .5rem 0 3rem; }
+.sub { margin: -2rem 0 1rem; font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); }
+.back { display: inline-block; margin-bottom: 2rem; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; border-bottom: 1px solid var(--olive); }
+
+/* a content section: heading left, text right */
+.ps { padding: 3.5rem 0; border-top: 1px solid #cf99972e; }
+.pg { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; padding-bottom: 5rem; }
+.ps .pg { padding-bottom: 0; }
+.pg h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.pg b  { color: var(--cream); font-weight: 500; }
+.pg .tx p { margin-bottom: 1.2rem; }
+.pg ul { margin: 0 0 1.2rem 1.2rem; }
+.pg dt { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--olive-lt); }
+.pg dd { margin: .2rem 0 1.4rem; }
+
+/* heading on top, text + picture side by side (Canepardo brief) */
+.ps > h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; margin-top: 2rem; }
+.split img { position: sticky; top: 6rem; border-radius: 14px; }
+
+/* cards (role, puzzles, tools) */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+.cd { padding: 1.5rem; border: 1px solid #cf99973d; border-radius: 16px; background: #3a110f66; transition: .4s; }
+.cd:hover { border-color: var(--olive); transform: translateY(-4px); }
+.cd h3 { margin: .2rem 0 .5rem; font-size: 1.25rem; }
+.cd p, .cd ul { font-size: .95rem; }
+.cd ul { margin: 0 0 0 1.1rem; }
+
+/* image / video grids */
+.media { display: grid; gap: 1.2rem; margin-top: 2.5rem; }
+.media.c2 { grid-template-columns: 1fr 1fr; }
+.media img, .media video { border-radius: 14px; }
+.media figure { margin: 0; }
+.media figure .cap { text-align: left; }
+
+/* "next project" link at the bottom */
+.next { position: relative; z-index: 1; display: block; padding: 6rem 0; text-align: center; border-top: 1px solid #cf99973d; }
+.next h2 { font-size: clamp(2.5rem, 7vw, 6rem); transition: .5s; }
+.next:hover h2 { color: var(--rose); letter-spacing: .03em; }
+
+
+/* ---------------------------------------------------------------
+   9. WIDGETS
+   --------------------------------------------------------------- */
+.cap { display: block; margin-top: .7rem; text-align: center; }
+
+/* 9a. Scroll viewers: browser frame, phone frame, long document */
+.ff { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2.5rem; align-items: start; margin-top: 1rem; }
+.fr { overflow: hidden; border: 1px solid #cf99974d; border-radius: 14px; background: var(--deep); }
+.bar { display: flex; gap: 6px; padding: .6rem .8rem; background: #3a110fcc; }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); opacity: .5; }
+.scr {
+  height: 540px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--olive) transparent;
+}
+.scr img { width: 100%; height: auto; }
+.mob .fr { max-width: 290px; margin: auto; border: 9px solid var(--deep); border-radius: 38px; outline: 1px solid #cf99974d; }
+
+.sd { margin-top: 2.5rem; }                                    /* game design document */
+.sd .fr  { max-width: 820px; margin: auto; }
+.sd .scr { height: 680px; background: #2a0c0a; }
+
+/* 9b. Sliding presentation: each slide sits at translateX((i - k) * 100%) */
+.dw { margin-top: 2.5rem; }
+.deck { position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: 16px; background: var(--deep); cursor: none; }
+.sl {
+  position: absolute; inset: 0;
+  transform: translateX(calc((var(--i) - var(--k, 0)) * 100%));
+  transition: transform .9s cubic-bezier(.7, 0, .2, 1);
+}
+.sl img { width: 100%; height: 100%; object-fit: contain; }
+
+/* previous / counter / next controls (slides and books) */
+.bctl { display: flex; gap: 1.2rem; justify-content: center; align-items: center; margin-top: 1.5rem; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; }
+.bctl button {
+  width: 3rem; height: 3rem;
+  border: 1px solid var(--rose); border-radius: 50%;
+  background: none; color: var(--rose); font-size: 1.1rem;
+  cursor: none; transition: .3s;
+}
+.bctl button:hover:not(:disabled) { background: var(--rose); color: var(--maroon); }
+.bctl button:disabled { opacity: .3; }
+
+/* 9c. Tarot cards: hover (or tap) turns the card over */
+.tarot { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 2.5rem; padding-bottom: 2rem; }
+.tc { position: relative; aspect-ratio: var(--ar, 2/3); perspective: 1100px; }
+.tc > div { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
+.tc:hover > div, .tc.on > div { transform: rotateY(180deg); }
+.tc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; border-radius: 12px; box-shadow: 0 10px 30px #0006; }
+.tc .b { transform: rotateY(180deg); }                         /* the card back */
+.tc .k { position: absolute; left: 0; right: 0; bottom: -1.8rem; text-align: center; }
+
+/* 9d. Flip books (archive catalog and Canepardo booklet).
+       The book is one page wide; it slides sideways as it opens. */
+.bw { padding: 2rem 0; overflow: hidden; perspective: 2600px; text-align: center; }
+.book {
+  --pw: min(38vw, 400px);        /* page width */
+  --ar: 3/4;                     /* page ratio, set by script.js */
+  position: relative; width: var(--pw); aspect-ratio: var(--ar); margin: 0 auto;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.6, 0, .2, 1);
+}
+.leaf { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.6, 0, .2, 1); }
+.leaf.flipped { transform: rotateY(-180deg); }
+.leaf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; box-shadow: 0 10px 40px #0006; cursor: none; }
+.leaf .b { transform: rotateY(180deg); }                       /* back of the page */
+.leaf .blank { position: absolute; inset: 0; background: var(--deep); backface-visibility: hidden; }   /* empty side of a leaf */
+
+
+/* ---------------------------------------------------------------
+   10. RESPONSIVE & REDUCED MOTION
+   --------------------------------------------------------------- */
+@media (max-width: 800px) {
+  body, a, .bctl button, .leaf img, .deck { cursor: auto; }   /* no custom cursor on touch */
+  .dot { display: none; }
+  nav { gap: 1rem; }
+  section { padding: 5rem 0; }
+
+  .grid, .about, .list .row, .pg, .ff, .split, .cards, .tools, .media.c2 { grid-template-columns: 1fr; }
+  .card:nth-child(even) { margin-top: 0; }
+  .skills { grid-template-columns: 1fr; }
+  .split img { position: static; }
+  .scr { height: 440px; }
+  .sd .scr { height: 520px; }
+  .book { --pw: 42vw; }
+  .tarot { grid-template-columns: repeat(3, 1fr); padding-bottom: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal, .w span { opacity: 1; transform: none; }
+}

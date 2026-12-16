@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Toy Scene &amp; Animation | Beatrice Mihiro Aquilani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Gooey filter: merges the jelly blobs into one liquid shape -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="18"/>
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"/>
+      </filter>
+    </defs>
+  </svg>
+  <!-- Interactive background, custom cursor and page-change curtain -->
+  <div id="jelly"></div>
+  <div class="dot"></div>
+  <div class="curtain">3D toy scene</div>
+  <!-- Navigation -->
+  <header>
+    <a class="logo" href="index.html">Beatrice Mihiro Aquilani</a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="archive.html">Archive</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <!-- Page content -->
+  <main>
+    <div class="wrap ph">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="eyebrow">3D · Modelling, Rendering &amp; Motion · 3DS Max</p>
+      <h1 data-split>3D Toy Scene &amp; Animation</h1>
+      <!-- Section: Overview -->
+      <div class="ps" style="border-top:0">
+        <div class="pg">
+          <h2 class="reveal">Overview</h2>
+          <div class="tx reveal">
+            <p>This project explores both static and animated 3D design, combining technical modelling
+              skills with visual storytelling. The work was developed across two connected assignments:
+              first creating a photorealistic 3D scene, and then extending it into a fully animated
+              sequence.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Section: Concept & Approach -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Concept &amp; Approach</h2>
+          <div class="tx reveal">
+            <p>The goal was to create a 3D environment inspired by tabletop games and toys from popular
+              culture. The scene was set inside a minimal interior space with a wooden floor and painted
+              walls. This simplified environment was intentionally designed to emphasise the objects
+              themselves, which were scaled larger than life to create a playful and surreal
+              atmosphere.</p>
+            <p>Five original 3D objects were created from scratch:</p>
+            <ul>
+              <li>A metal dice</li>
+              <li>A basketball</li>
+              <li>A rubber <em>Among Us</em> figurine</li>
+              <li>A glass chess king and queen</li>
+              <li>Wooden toy blocks spelling “B E A”</li>
+            </ul>
+            <p>Each object was designed to demonstrate different modelling techniques, material
+              properties, and lighting interactions.</p>
+          </div>
+        </div>
+        <div class="media ">
+          <img class="reveal" src="images/3d_project.jpg" alt="3D rendered scene" loading="lazy">
+        </div>
+      </div>
+      <!-- Section: Modelling & Geometry -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Modelling &amp; Geometry</h2>
+          <div class="tx reveal">
+            <p>The modelling process relied heavily on <b>procedural workflows</b> and <b>parametric
+              surfaces</b>, allowing for flexibility and precision throughout development.</p>
+            <p>The dice and basketball were created using structured modifier-based workflows, starting
+              from simple primitives and progressively refining them through subdivision, chamfering, and
+              symmetry. This approach ensured clean topology and made it easy to iterate on proportions
+              and detail.</p>
+            <p>The chess pieces were created using spline-based modelling and a lathe modifier,
+              producing smooth, symmetrical forms ideal for glass materials. Parametric control allowed
+              the silhouette to be refined efficiently without rebuilding the geometry.</p>
+            <p>Overall, this workflow demonstrated an understanding of efficient, non-destructive
+              modelling techniques commonly used in 3D production.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Section: Materials & Texturing -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Materials &amp; Texturing</h2>
+          <div class="tx reveal">
+            <p>A strong focus was placed on material realism through the use of:</p>
+            <ul>
+              <li><b>Texture mapping</b> for surfaces such as wood and flooring</li>
+              <li><b>Bump mapping</b> to simulate fine surface detail (e.g. the basketball texture)</li>
+              <li><b>Reflective and refractive materials</b>, particularly for the metal dice and glass
+                chess pieces</li>
+            </ul>
+            <p>Careful UV mapping ensured textures were applied consistently without distortion,
+              contributing to the overall realism of the scene.</p>
+          </div>
+        </div>
+        <div class="media ">
+          <img class="reveal" src="images/3d_texture.png" alt="Texture mapping" loading="lazy">
+        </div>
+      </div>
+      <!-- Section: Lighting & Rendering -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Lighting &amp; Rendering</h2>
+          <div class="tx reveal">
+            <p>Lighting played a key role in achieving a photorealistic result. The scene used a
+              combination of multiple light sources to simulate natural and artificial lighting
+              conditions.</p>
+            <p><b>Global illumination</b> was implemented to simulate light bouncing between surfaces,
+              producing soft shadows, subtle reflections, and realistic colour interaction between
+              objects. Ambient lighting was also used to reduce harsh contrast and maintain visibility
+              across the scene.</p>
+            <p>These techniques helped unify the environment and enhanced the believability of the
+              materials.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Section: Animation & Motion -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Animation &amp; Motion</h2>
+          <div class="tx reveal">
+            <p>The second stage of the project involved transforming the static scene into a 20-second
+              animation.</p>
+            <p>The animation was planned using a <b>hand-drawn storyboard</b>, mapping out camera
+              movement and object behaviour across multiple shots. This ensured a clear narrative flow
+              before production began.</p>
+            <p>The final animation includes:</p>
+            <ul>
+              <li>A wide establishing shot introducing the full scene</li>
+              <li>Smooth camera movements transitioning between objects</li>
+              <li>Individual object animations (jumping, rotating, bouncing, rolling)</li>
+              <li>A final shot where all objects animate simultaneously</li>
+            </ul>
+            <p>Keyframe animation was used to control both object movement and camera behaviour.
+              Techniques such as rotation, translation, and timing were carefully adjusted to create
+              natural, readable motion.</p>
+            <p>The animation was rendered as an image sequence and assembled into a final video using
+              Adobe Premiere Pro.</p>
+          </div>
+        </div>
+        <div class="media ">
+          <img class="reveal" src="images/3d_storyboard.png" alt="Hand-drawn storyboard" loading="lazy">
+          <video src="images/3d_animation.mp4" controls preload="metadata" playsinline></video>
+        </div>
+      </div>
+      <!-- Section: Outcome -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Outcome</h2>
+          <div class="tx reveal">
+            <p>This project demonstrates a full 3D workflow, from modelling and texturing to lighting,
+              rendering, and animation. It highlights both technical problem-solving and creative
+              decision-making, particularly in balancing realism with a playful, stylised concept.</p>
+            <p>By combining a clean environment with detailed materials and controlled animation, the
+              final result presents a cohesive and engaging 3D scene that effectively showcases core
+              principles of visual computing and design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="next" href="ansaoleile-project.html">
+      <p class="eyebrow">Next project</p>
+      <h2>An Saol Eile →</h2>
+    </a>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <span>© beatrice mihiro aquilani 2026</span>
+    <span>
+      <a href="https://www.linkedin.com/in/beatrice-mihiro-aquilani/" target="_blank"
+        rel="noopener">LinkedIn</a>
+      ·
+      <a href="mailto:beatrice.aquilani@gmail.com">Email</a>
+    </span>
+  </footer>
+  <!-- Shared behaviour: see script.js -->
+  <script src="script.js"></script>
+</body>
+</html>

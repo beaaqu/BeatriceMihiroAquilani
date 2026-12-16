@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canepardo | Beatrice Mihiro Aquilani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Gooey filter: merges the jelly blobs into one liquid shape -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="18"/>
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"/>
+      </filter>
+    </defs>
+  </svg>
+  <!-- Interactive background, custom cursor and page-change curtain -->
+  <div id="jelly"></div>
+  <div class="dot"></div>
+  <div class="curtain">Canepardo</div>
+  <!-- Navigation -->
+  <header>
+    <a class="logo" href="index.html">Beatrice Mihiro Aquilani</a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="archive.html">Archive</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <!-- Page content -->
+  <main>
+    <div class="wrap ph">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="eyebrow">Client work · Merch illustration</p>
+      <h1 data-split>Canepardo</h1>
+      <p class="sub">Merch for I Bellissimi di Zanzara Republic</p>
+      <!-- Section: The Brief -->
+      <div class="ps" style="border-top:0">
+        <h2 class="reveal">The Brief</h2>
+        <div class="split">
+          <div class="tx reveal">
+            <p><b>Client:</b> <em>I Bellissimi di Zanzara Republic</em> — a popular Italian YouTube
+              channel known for its humor, satire, and cultural commentary.</p>
+            <p>I was commissioned to create a humorous, vibrant, and detailed vector illustration for
+              the channel's official merchandise store on Fourthwall. The design centers on the
+              <em>Canepardo</em> — a fictional hybrid between a dog and a leopard that became a viral
+              online meme.</p>
+            <p>Using <b>Adobe Illustrator</b>, I focused on clean, bold line work and a vivid color
+              palette to capture the hybrid's quirky appeal. The phrase <em>“è un incrocio”</em> (“it's a
+              hybrid”) was incorporated using a playful, wavy type treatment to reflect the humor and tone
+              of the project.</p>
+            <p>The final illustration was featured on t-shirts, sweatshirts, and hoodies in the
+              channel's online shop, quickly becoming a fan favorite and one of the best-selling
+              designs.</p>
+          </div>
+          <img class="reveal" src="images/1_canepardo.png" alt="Canepardo illustration">
+        </div>
+      </div>
+      <!-- Section: Key Takeaways -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Key Takeaways</h2>
+          <div class="tx reveal">
+            <ul>
+              <li>Translating internet humor into engaging visual design</li>
+              <li>Balancing clarity and playfulness through line and color</li>
+              <li>Adapting artwork for multiple product formats and scales</li>
+            </ul>
+          </div>
+        </div>
+        <div class="media c2">
+          <img class="reveal" src="images/15_canepardo.png" alt="Canepardo merchandise 1"
+            loading="lazy">
+          <img class="reveal" src="images/16_canepardo.png" alt="Canepardo merchandise 2"
+            loading="lazy">
+          <img class="reveal" src="images/17_canepardo.png" alt="Canepardo merchandise 3"
+            loading="lazy">
+          <img class="reveal" src="images/18_canepardo.png" alt="Canepardo merchandise 4"
+            loading="lazy">
+        </div>
+      </div>
+      <!-- Section: Project Booklet -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Project Booklet</h2>
+          <div class="tx reveal">
+            <p><span class="k">Click, swipe or use the arrows to turn the pages</span></p>
+          </div>
+        </div>
+        <!-- Flip book -->
+        <div class="bw" data-src="images/zanzara/{n}.jpg" data-total="14">
+          <div class="book" data-stage style="--pw:min(44vw,540px)"></div>
+          <div class="bctl">
+            <button data-prev aria-label="Previous page">←</button>
+            <span data-label>Pages 1–2</span>
+            <button data-next aria-label="Next page">→</button>
+          </div>
+          <p class="actions">
+            <a class="btn" href="zanzara.pdf" target="_blank" rel="noopener">Open the PDF</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <a class="next" href="3d-project.html">
+      <p class="eyebrow">Next project</p>
+      <h2>3DS Max Toy Scene →</h2>
+    </a>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <span>© beatrice mihiro aquilani 2025</span>
+    <span>
+      <a href="https://www.linkedin.com/in/beatrice-mihiro-aquilani/" target="_blank"
+        rel="noopener">LinkedIn</a>
+      ·
+      <a href="mailto:beatrice.aquilani@gmail.com">Email</a>
+    </span>
+  </footer>
+  <!-- Shared behaviour: see script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
