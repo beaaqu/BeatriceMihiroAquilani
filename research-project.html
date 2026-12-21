@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing the Illusion of Choice | Beatrice Mihiro Aquilani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Gooey filter: merges the jelly blobs into one liquid shape -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="18"/>
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"/>
+      </filter>
+    </defs>
+  </svg>
+  <!-- Interactive background, custom cursor and page-change curtain -->
+  <div id="jelly"></div>
+  <div class="dot"></div>
+  <div class="curtain">Research</div>
+  <!-- Navigation -->
+  <header>
+    <a class="logo" href="index.html">Beatrice Mihiro Aquilani</a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="archive.html">Archive</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <!-- Page content -->
+  <main>
+    <div class="wrap ph">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="eyebrow">Research · MSc individual research paper · UX</p>
+      <h1 data-split>Designing the Illusion of Choice</h1>
+      <p class="sub">How UI/UX in Brawl Stars shapes player agency and engagement</p>
+      <p class="k" style="margin-bottom:2.5rem">Mixed-methods UX research · Trinity College Dublin · 2026</p>
+
+      <!-- Overview -->
+      <div class="pg">
+        <dl class="reveal">
+          <dt>Project</dt>
+          <dd>Individual research paper (MSc dissertation)</dd>
+          <dt>Programme</dt>
+          <dd>MSc Interactive Digital Media, Trinity College Dublin</dd>
+          <dt>Year</dt>
+          <dd>2026</dd>
+          <dt>Result</dt>
+          <dd>75% · First Class Honours (I)</dd>
+          <dt>Methods</dt>
+          <dd>Online survey, semi-structured interviews, observation sessions, thematic analysis</dd>
+          <dt>Theory</dt>
+          <dd>Player agency, Self-Determination Theory, gamification, persuasive design, dark patterns</dd>
+        </dl>
+        <div class="tx reveal">
+          <p>This research paper explores how user interface (UI) and user experience (UX) design shape
+            player agency and engagement in the mobile game <b>Brawl Stars</b>, focusing on the
+            <b>illusion of choice</b>: players feel autonomous while the interface, reward systems and
+            monetisation quietly guide what they do.</p>
+          <p>Rather than treating progression systems as game mechanics alone, the study approaches them as
+            UX constructs that communicate expectations and behavioural cues. It asks how menus, rewards,
+            upgrades and purchase prompts create and sustain the feeling of choice, and how this differs
+            between paying and non-paying players.</p>
+          <p>As a UX project, it let me plan and run a full research study: designing a survey and an
+            interview guide, observing real play, and bringing three data sources together into design
+            insight.</p>
+        </div>
+      </div>
+
+      <!-- Section: Research design -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Research design</h2>
+          <div class="tx reveal">
+            <p>A mixed-methods approach compared what players report with what they actually do.
+              Participants were Brawl Stars players aged 18+, recruited through Reddit, Discord and in-game
+              clubs, and the study was approved by Trinity's Research Ethics Committee. Survey data was
+              analysed with descriptive statistics, interviews and observations with thematic analysis, and
+              the three were compared through triangulation.</p>
+          </div>
+        </div>
+        <div class="tools reveal">
+          <div class="cd">
+            <h3>Online survey</h3>
+            <p>65 players answered Likert-scale, multiple-choice and open-ended questions on play habits,
+              perceived agency, UI influence and spending.</p>
+          </div>
+          <div class="cd">
+            <h3>Semi-structured interviews</h3>
+            <p>7 players discussed decision-making, progression systems, the interface and their attitudes
+              to spending.</p>
+          </div>
+          <div class="cd">
+            <h3>Observation sessions</h3>
+            <p>5 players were observed while playing, without intervention, focusing on menus, decisions
+              and responses to rewards.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Key findings -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Key findings</h2>
+          <div class="tx reveal">
+            <p>Across survey, interviews and observation, the same pattern kept appearing: players feel in
+              control, yet the interface keeps steering them.</p>
+          </div>
+        </div>
+        <div class="cards reveal">
+          <div class="cd">
+            <span class="k">Survey</span>
+            <h3>Control and constraint at once</h3>
+            <p>46% feel they have meaningful choice, yet 77% say the game's systems sometimes limit their
+              choices and 100% agree some options feel more optimal than others.</p>
+          </div>
+          <div class="cd">
+            <span class="k">Survey</span>
+            <h3>Interfaces direct attention</h3>
+            <p>69% say visual cues guide their attention, 69% say the interface clearly shows what to do
+              next, and 70% say reward animations increase their motivation to play.</p>
+          </div>
+          <div class="cd">
+            <span class="k">Interviews</span>
+            <h3>Guided, not forced</h3>
+            <p>Players described optimisation pressure and UI-driven attention. As one put it: “If
+              something is glowing or animated, it makes me want to click it automatically.”</p>
+          </div>
+          <div class="cd">
+            <span class="k">Observation</span>
+            <h3>Rewards come before play</h3>
+            <p>All five players followed nearly the same route on launch: shop, collect rewards, review
+              offers, and only then play, even when they said they wanted to start a match.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: What it means for UX -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">What it means for UX</h2>
+          <div class="tx reveal">
+            <p>UX in Brawl Stars works as <b>behavioural architecture</b> rather than just a usability
+              layer. Options exist, but they are weighted unequally, so players are free to choose while
+              the system narrows the decision space.</p>
+            <p>Monetisation behaves like an extension of the UX: 57% of paying players felt more likely to
+              spend again after a first purchase, and timed offers and progression friction make spending
+              feel convenient. Players often noticed these techniques, but awareness did not turn into
+              resistance.</p>
+            <p>The paper concludes that Brawl Stars does not remove player agency; it strategically
+              reshapes it. For designers, that raises questions about persuasion versus manipulation,
+              transparency and informed autonomy.</p>
+            <p>Limits include self-reported data, a self-selecting sample, a single game and short
+              observation sessions. Future work could test larger and more diverse samples, other mobile
+              games, and the influence of age and spending habits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Presentation -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Presentation</h2>
+          <div class="tx reveal">
+            <p>A short deck summarising the question, method, findings and conclusion.</p>
+          </div>
+        </div>
+        <!-- Slide deck: images/thesis_summary/1.png ... _8.png -->
+        <div class="dw reveal" data-src="images/thesis_summary/{n}.png" data-total="8">
+          <div class="deck" data-stage></div>
+          <div class="bctl">
+            <button data-prev aria-label="Previous slide">←</button>
+            <span data-label>1 / 8</span>
+            <button data-next aria-label="Next slide">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Full research paper -->
+      <div class="ps">
+        <div class="pg">
+          <h2 class="reveal">Full research paper</h2>
+          <div class="tx reveal">
+            <p>Scroll through the complete dissertation below, or download the PDF.</p>
+          </div>
+        </div>
+        <!-- Scrollable paper: images/thesis/Research-Paper-REDACTED02-01.png ... _53.png (built by the script at the bottom) -->
+        <div class="sd reveal" data-src="images/thesis/Research-Paper-REDACTED02-{n}.png" data-total="53">
+          <div class="fr"><div class="scr"></div></div>
+          <p class="actions">
+            <a class="btn" href="images/Research-Paper-REDACTED02.pdf" download target="_blank" rel="noopener">Download the PDF</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <a class="next" href="winrar-project.html">
+      <p class="eyebrow">Next project</p>
+      <h2>WinRAR Rebrand →</h2>
+    </a>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <span>© beatrice mihiro aquilani 2026</span>
+    <span>
+      <a href="https://www.linkedin.com/in/beatrice-mihiro-aquilani/" target="_blank"
+        rel="noopener">LinkedIn</a>
+      ·
+      <a href="mailto:beatrice.aquilani@gmail.com">Email</a>
+    </span>
+  </footer>
+  <!-- Shared behaviour: see script.js -->
+  <script src="script.js"></script>
+  <!-- This page only: builds the scrollable paper from the numbered page images (data-src / data-total) -->
+  <script>
+    document.querySelectorAll('.sd[data-src]').forEach(root => {
+      const scr = root.querySelector('.scr');
+      scr.style.padding = '12px';                    // dark margin around the pages
+      for (let i = 1; i <= +root.dataset.total; i++) {
+        const img = new Image();
+        img.src = root.dataset.src.replace('{n}', i);
+        img.alt = `Research paper, page ${i}`;
+        img.loading = 'lazy';
+        img.style.cssText = 'margin-bottom:12px;border-radius:4px;aspect-ratio:auto 210/297';
+        scr.appendChild(img);
+      }
+    });
+  </script>
+</body>
+</html>
